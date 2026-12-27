@@ -1,11 +1,46 @@
 # Kaitō (快刀)
 
-Fluxo leve de desenvolvimento com IA para projetos pessoais. Irmão do kiwami-ai-flow (projetos grandes), separado e sem mexer nele.
+**Um fluxo leve de desenvolvimento com IA para projetos pessoais: pouca cerimônia, nada inseguro, nada ruim no final.**
+
+Kaitō (快刀, "a faca afiada") é uma skill do [Claude Code](https://claude.com/claude-code). Serve para projetos pequenos e pessoais, onde o kiwami-ai-flow seria pesado demais. É separado do [kiwami-ai-flow](https://github.com/ElCamargo/kiwami-ai-flow) e não altera nada dele.
+
+## Como funciona
+
+Você diz em uma frase o que quer. O Kaitō faz o resto, na mesma ordem sempre:
+
+```
+escopo em uma frase → branch feat/<slug> → implementação mínima
+  → testes (feliz + erro) → varredura de segredo → revisão → commit → pronto
+```
+
+- **Escopo**: uma frase sua. Se faltar algo que muda o resultado, ele pergunta uma vez.
+- **Branch**: nunca commita direto no `main`.
+- **Implementação**: a menor mudança que resolve. Reusa o que já existe no código.
+- **Testes**: um de caminho feliz e um de erro por funcionalidade.
+- **Varredura**: procura credencial no que está staged. Se achar, para antes do commit.
+- **Revisão**: uma passada só nas linhas alteradas, procurando falha de segurança e bug óbvio.
+- **Commit**: um por mudança.
+
+**Pronto** = roda, testes mínimos passam e a revisão não tem achado alto.
+
+**Tag, push, criação de repositório no GitHub e merge: só com você decidindo.**
+
+## Regras que valem em todo projeto
+
+- Nenhum valor de credencial no repositório; credencial vem de variável de ambiente ou `.env` local.
+- `.gitignore` cobre `.env`, `.env.*` (menos `.env.example`), chaves e certificados.
+- Entrada externa validada na borda.
+- Erro sem dado sensível e sem stack trace.
+- Trabalho em branch, um commit por mudança.
 
 ## O que tem aqui
 
-- `skill/`: a skill `kaito` do Claude Code (SKILL.md, templates e script de varredura de segredo).
-- `modelo/`: esqueleto de projeto com o checklist fixo, `.gitignore` e `.env.example`.
+- `skill/`: a skill `kaito` (SKILL.md, templates e `scripts/varredura-segredos.sh`).
+- `modelo/`: esqueleto de projeto com checklist fixo, `.gitignore` e `.env.example`.
+
+## Fica de fora
+
+Especificação formal, cards, portões numerados, medição por step, protótipo de tela e documentação além de um README curto. Se o projeto crescer a ponto de precisar disso, migre para o kiwami-ai-flow.
 
 ## Instalar
 
@@ -15,26 +50,21 @@ Copie a pasta `skill` para a pasta de skills do Claude Code, com o nome `kaito`:
 Copy-Item -Recurse -Force .\skill "$HOME\.claude\skills\kaito"
 ```
 
-Precisa de Git para Windows (traz o `sh` usado pela varredura).
+Precisa de Git para Windows (traz o `sh` usado pela varredura). Feche e abra o Claude Code depois de copiar.
 
 ## Usar
 
-Num projeto pessoal, abra o Claude Code e diga em uma frase o que quer, por exemplo:
+Num projeto pessoal, abra o Claude Code e diga o escopo em uma frase:
 
 > /kaito adicionar login com e-mail e senha
 
-Para projeto novo, copie `modelo/` como base.
+Para projeto novo, copie `modelo/` como base (`CHECKLIST.md`, `.gitignore`, `.env.example`, `README.md`).
 
-## Regras que valem em todo projeto
+Para checar um commit antes de fazê-lo, rode na raiz do repositório:
 
-- Nenhum valor de credencial no repositório; `.gitignore` cobre `.env` e chaves.
-- Varredura de segredo antes de cada commit.
-- Entrada externa validada; erro sem dado sensível nem stack trace.
-- Um teste de caminho feliz e um de erro por funcionalidade.
-- Uma passada de revisão de segurança e bug óbvio só nas mudanças.
-- Trabalho em branch, um commit por mudança. Tag só quando o dono decidir.
-
-Fica de fora: especificação formal, cards, portões numerados, medição por step, protótipo de tela e documentação além de um README curto.
+```powershell
+sh "$HOME\.claude\skills\kaito\scripts\varredura-segredos.sh"
+```
 
 ## Pronto
 
