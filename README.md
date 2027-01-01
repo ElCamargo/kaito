@@ -11,6 +11,7 @@ Você diz em uma frase o que quer. O Kaitō faz o resto, na mesma ordem sempre:
 ```
 escopo em uma frase → branch feat/<slug> → implementação mínima
   → testes (feliz + erro) → varredura de segredo → revisão → commit → pronto
+  → (depois do merge) limpeza
 ```
 
 - **Escopo**: uma frase sua. Se faltar algo que muda o resultado, ele pergunta uma vez.
@@ -20,6 +21,7 @@ escopo em uma frase → branch feat/<slug> → implementação mínima
 - **Varredura**: procura credencial no que está staged. Se achar, para antes do commit.
 - **Revisão**: uma passada só nas linhas alteradas, procurando falha de segurança e bug óbvio.
 - **Commit**: um por mudança.
+- **Limpeza**: depois do merge, ou com `/kaito limpar`, tira a branch local, as worktrees de subagente e os processos que a sessão subiu. Só sai o que está mesclado em `origin/main`; branch remota só com você confirmando.
 
 **Pronto** = roda, testes mínimos passam e a revisão não tem achado alto.
 

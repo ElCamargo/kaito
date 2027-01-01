@@ -29,3 +29,7 @@
 - [ ] Revisão de segurança e bug óbvio só nas mudanças: sem achado alto
 - [ ] README curto diz como rodar
 - [ ] Tag só se o dono decidir (não criada por padrão)
+
+## Depois do merge
+
+- [ ] Limpeza feita: saiu só o que está mesclado em `origin/main`
