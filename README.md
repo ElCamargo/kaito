@@ -46,10 +46,10 @@ Especificação formal, cards, portões numerados, medição por step, protótip
 
 ## Instalar
 
-Copie a pasta `skill` para a pasta de skills do Claude Code, com o nome `kaito`:
+Copie o conteúdo de `skill` para a pasta `kaito` das skills do Claude Code. O mesmo comando instala e atualiza:
 
 ```powershell
-Copy-Item -Recurse -Force .\skill "$HOME\.claude\skills\kaito"
+New-Item -ItemType Directory -Force "$HOME\.claude\skills\kaito" | Out-Null; Copy-Item -Recurse -Force .\skill\* "$HOME\.claude\skills\kaito"
 ```
 
 Precisa de Git para Windows (traz o `sh` usado pela varredura). Feche e abra o Claude Code depois de copiar.
