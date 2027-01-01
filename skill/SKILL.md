@@ -36,6 +36,19 @@ Se não, assuma o caminho mais simples e diga qual foi.
 6. **Revisão**: uma passada em `git diff main...` procurando falha de segurança e bug óbvio. Achado alto: corrige antes de fechar. Achado baixo: anota ou ignora, diga o que ignorou.
 7. **Commit**: um por mudança. Mensagem em português, dizendo o que muda e por quê.
 8. **Pronto** = roda, testes mínimos passam, revisão sem achado alto. Diga isso em uma linha.
+9. **Limpeza**: só depois do merge em `main`, ou quando o dono pedir `/kaito limpar`. Siga a seção abaixo.
+
+## Limpeza
+
+Só sai o que o `origin/main` prova mesclado. Na dúvida, fica, e você diz por quê.
+
+1. **Atualizar**: com a árvore limpa, `git fetch --prune`, `git switch main` e `git merge --ff-only origin/main`. Se algum falhar, pare e avise.
+2. **Worktrees de subagente** (só as de `.claude/worktrees/agent-*` em `git worktree list`): remova com `git worktree remove <pasta>` se a ponta passar na prova do item 3 e `git -C <pasta> status --porcelain --ignored` não mostrar nada além do que se regenera (`node_modules`, `dist`, cache). `.env` ali segura a worktree. Apague a branch dela pelo item 3.
+3. **Branch local** da atividade: `git merge-base --is-ancestor <branch> origin/main && git branch -d <branch>`. Não troque a prova pelo `-d` sozinho: ele aceita branch que só foi enviada ao origin, sem merge. Merge por squash não passa na prova: a branch fica, avise.
+4. **Processos e contêineres**: pare só os que esta sessão subiu, por PID ou id exato. Nunca por nome ou padrão. Volume nunca sai.
+5. **Branch remota**: se ainda existir e estiver mesclada, liste. `git push origin --delete <branch>` só com confirmação do dono.
+
+Feche com uma linha: o que saiu, o que ficou e por quê. Nunca use `git branch -D`, `git worktree remove --force` nem `rm -rf` na limpeza.
 
 Nunca: tag, push, `git push --force`, criar repositório remoto, editar `kiwami-ai-flow` ou projetos fora da pasta em uso.
 

@@ -11,6 +11,7 @@ Você diz em uma frase o que quer. O Kaitō faz o resto, na mesma ordem sempre:
 ```
 escopo em uma frase → branch feat/<slug> → implementação mínima
   → testes (feliz + erro) → varredura de segredo → revisão → commit → pronto
+  → (depois do merge) limpeza
 ```
 
 - **Escopo**: uma frase sua. Se faltar algo que muda o resultado, ele pergunta uma vez.
@@ -20,6 +21,7 @@ escopo em uma frase → branch feat/<slug> → implementação mínima
 - **Varredura**: procura credencial no que está staged. Se achar, para antes do commit.
 - **Revisão**: uma passada só nas linhas alteradas, procurando falha de segurança e bug óbvio.
 - **Commit**: um por mudança.
+- **Limpeza**: depois do merge, ou com `/kaito limpar`, tira a branch local, as worktrees de subagente e os processos que a sessão subiu. Só sai o que está mesclado em `origin/main`; branch remota só com você confirmando.
 
 **Pronto** = roda, testes mínimos passam e a revisão não tem achado alto.
 
@@ -44,10 +46,10 @@ Especificação formal, cards, portões numerados, medição por step, protótip
 
 ## Instalar
 
-Copie a pasta `skill` para a pasta de skills do Claude Code, com o nome `kaito`:
+Copie o conteúdo de `skill` para a pasta `kaito` das skills do Claude Code. O mesmo comando instala e atualiza:
 
 ```powershell
-Copy-Item -Recurse -Force .\skill "$HOME\.claude\skills\kaito"
+New-Item -ItemType Directory -Force "$HOME\.claude\skills\kaito" | Out-Null; Copy-Item -Recurse -Force .\skill\* "$HOME\.claude\skills\kaito"
 ```
 
 Precisa de Git para Windows (traz o `sh` usado pela varredura). Feche e abra o Claude Code depois de copiar.
