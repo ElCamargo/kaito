@@ -46,13 +46,28 @@ Especificação formal, cards, portões numerados, medição por step, protótip
 
 ## Instalar
 
-Copie o conteúdo de `skill` para a pasta `kaito` das skills do Claude Code. O mesmo comando instala e atualiza:
+Copie o conteúdo de `skill` para a pasta `kaito` das skills do Claude Code. O mesmo comando instala e atualiza.
+
+Primeiro, baixe o repositório e entre nele:
+
+```
+git clone https://github.com/ElCamargo/kaito.git
+cd kaito
+```
+
+No Mac ou Linux:
+
+```bash
+mkdir -p ~/.claude/skills/kaito && cp -R skill/. ~/.claude/skills/kaito/
+```
+
+No Windows (PowerShell):
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\.claude\skills\kaito" | Out-Null; Copy-Item -Recurse -Force .\skill\* "$HOME\.claude\skills\kaito"
 ```
 
-Precisa de Git para Windows (traz o `sh` usado pela varredura). Feche e abra o Claude Code depois de copiar.
+Para atualizar depois, rode `git pull` e repita o comando. No Windows, precisa do Git para Windows (traz o `sh` usado pela varredura). Feche e abra o Claude Code depois de copiar.
 
 ## Usar
 
@@ -62,12 +77,16 @@ Num projeto pessoal, abra o Claude Code e diga o escopo em uma frase:
 
 Para projeto novo, copie `modelo/` como base (`CHECKLIST.md`, `.gitignore`, `.env.example`, `README.md`).
 
-Para checar um commit antes de fazê-lo, rode na raiz do repositório:
+Para checar um commit antes de fazê-lo, rode na raiz do repositório (no Windows, pelo Git Bash):
 
-```powershell
-sh "$HOME\.claude\skills\kaito\scripts\varredura-segredos.sh"
+```
+sh ~/.claude/skills/kaito/scripts/varredura-segredos.sh
 ```
 
 ## Pronto
 
 Roda, testes mínimos passam e a revisão não tem achado alto.
+
+## Licença
+
+[MIT](LICENSE).
